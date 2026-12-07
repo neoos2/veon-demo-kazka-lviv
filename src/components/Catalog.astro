@@ -1,0 +1,75 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Arch from "./Arch.astro";
+import { SOON, catalogSections } from "../data/site";
+import pinkdress from "../assets/photos/pinkdress.webp";
+import blackdress from "../assets/photos/blackdress.webp";
+import mask from "../assets/photos/mask.webp";
+import balloons from "../assets/photos/balloons.webp";
+import gnome from "../assets/photos/gnome.webp";
+import squirrel from "../assets/photos/squirrel.webp";
+import snowwhite from "../assets/photos/snowwhite.webp";
+
+const karnavalCast = [
+  { src: gnome, alt: "Хлопчик у костюмі гнома: зелений каптан і червоний ковпак" },
+  { src: snowwhite, alt: "Дівчинка в костюмі Білосніжки" },
+  { src: squirrel, alt: "Дівчинка в костюмі білочки" },
+];
+
+const [karnaval, nacional, sukni, aks, tovary] = catalogSections;
+---
+<Section id="catalog" class="section catalog" rec="R-U06">
+  <div class="container">
+    <div class="catalog__head">
+      <h2>Каталог</h2>
+      <p class="catalog__lead">П'ять розділів гардероба: від карнавальних образів до святкових суконь і кульок.</p>
+    </div>
+
+    <div class="wardrobe">
+      <article class="tile tile--karnaval">
+        <h3 class="tile__title"><FutureLink note={SOON}>{karnaval.name}</FutureLink></h3>
+        <p class="tile__text">Костюми для дітей, підлітків і дорослих.</p>
+        <ul class="chips">{karnaval.subs.map((s) => <li><FutureLink note={SOON} class="chip">{s}</FutureLink></li>)}</ul>
+        <div class="tile__cast">
+          {karnavalCast.map((c) => <Arch src={c.src} alt={c.alt} widths={[160, 320]} sizes="(min-width: 1024px) 120px, 28vw" />)}
+        </div>
+      </article>
+
+      <article class="tile tile--sukni">
+        <h3 class="tile__title"><FutureLink note={SOON}>{sukni.name}</FutureLink></h3>
+        <ul class="chips">{sukni.subs.map((s) => <li><FutureLink note={SOON} class="chip">{s}</FutureLink></li>)}</ul>
+        <div class="tile__pair">
+          <Arch src={pinkdress} alt="Дівчинка в рожевій святковій сукні з мереживом" widths={[240, 360, 480]} sizes="(min-width: 1024px) 200px, 44vw" />
+          <Arch src={blackdress} alt="Дівчинка в чорній сукні з фатину" widths={[240, 360, 480]} sizes="(min-width: 1024px) 200px, 44vw" />
+        </div>
+      </article>
+
+      <article class="tile tile--aks">
+        <div class="tile__body">
+          <h3 class="tile__title"><FutureLink note={SOON}>{aks.name}</FutureLink></h3>
+          <ul class="chips">{aks.subs.map((s) => <li><FutureLink note={SOON} class="chip">{s}</FutureLink></li>)}</ul>
+        </div>
+        <Arch src={mask} alt="Чорна маска кішки й пухнасте боа" widths={[160, 320]} sizes="(min-width: 1024px) 140px, 30vw" class="tile__arch" />
+      </article>
+
+      <article class="tile tile--tovary">
+        <div class="tile__body">
+          <h3 class="tile__title"><FutureLink note={SOON}>{tovary.name}</FutureLink></h3>
+          <ul class="chips">{tovary.subs.map((s) => <li><FutureLink note={SOON} class="chip">{s}</FutureLink></li>)}</ul>
+        </div>
+        <Arch src={balloons} alt="Повітряна куля з пастельних кульок" widths={[160, 320]} sizes="(min-width: 1024px) 140px, 30vw" class="tile__arch" />
+      </article>
+
+      <article class="tile tile--nac">
+        <h3 class="tile__title"><FutureLink note={SOON}>{nacional.name}</FutureLink></h3>
+        <p class="tile__text">Образи для Вертепу, українські та інтернаціональні костюми.</p>
+        <ul class="poster">{nacional.subs.map((s) => <li><FutureLink note={SOON} class="poster__item">{s}</FutureLink></li>)}</ul>
+      </article>
+    </div>
+
+    <div class="catalog__more">
+      <FutureLink note={SOON} class="btn btn--secondary">Весь каталог</FutureLink>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,15 @@
+---
+// One line icon set (1.75 px stroke, currentColor): only the icons named in concept.md.
+interface Props { name: "instagram" | "facebook" | "phone" | "arrow" | "plus" | "menu" | "close" | "pin"; size?: number; class?: string; }
+const { name, size = 22, class: cls } = Astro.props;
+---
+<svg class:list={["icon", cls]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === "instagram" && (<><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" /></>)}
+  {name === "facebook" && <path d="M14.5 8.5H16V5.2c-.3 0-1.3-.2-2.4-.2-2.4 0-4 1.5-4 4.2V11.5H7v3.6h2.6V21h3.2v-5.9h2.6l.4-3.6h-3V9.6c0-.7.3-1.1 1.7-1.1Z" />}
+  {name === "phone" && <path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2.1 2.1 0 0 1-2.3 2.1A16.6 16.6 0 0 1 4.5 5.8 2.1 2.1 0 0 1 6.6 3.5Z" />}
+  {name === "arrow" && (<><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>)}
+  {name === "plus" && (<><path d="M12 5v14" /><path d="M5 12h14" /></>)}
+  {name === "menu" && (<><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>)}
+  {name === "close" && (<><path d="m6 6 12 12" /><path d="M18 6 6 18" /></>)}
+  {name === "pin" && (<><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></>)}
+</svg>

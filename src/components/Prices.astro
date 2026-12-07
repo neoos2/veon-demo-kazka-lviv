@@ -1,0 +1,48 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+
+// Height ruler 86→152 cm (products_services in client.json). Positions are fractions of the scale.
+const MIN = 86, MAX = 152;
+const at = (v: number) => (v - MIN) / (MAX - MIN);
+const ticks = [86, 92, 98, 104, 110, 116, 122, 128, 134, 140, 146, 152];
+const groups = [
+  { key: "kids", name: "Дитячі костюми", from: 86, to: 128, height: "зріст 86–128 см", price: "350–850", lane: 0 },
+  { key: "teen", name: "Підліткові костюми", from: 134, to: 146, height: "зріст 134–146 см", price: "550–800", lane: 2 },
+  { key: "dress", name: "Святкові сукні", from: 92, to: 152, height: "зріст 92–152 см", price: "450–2500", lane: 1 },
+];
+---
+<Section id="prices" class="section prices">
+  <div class="container">
+    <h2 class="prices__title">Ціни за добу</h2>
+
+    <div class="ruler">
+      <ol class="ruler__scale" aria-hidden="true">
+        {ticks.map((t, i) => <li class={`ruler__tick ruler__tick--${i % 3}`} data-v={String(t)} style={`--p:${at(t).toFixed(4)}`}></li>)}
+      </ol>
+      <ul class="ruler__groups">
+        {groups.map((g, i) => (
+          <li class={`grp grp--${g.key}`} style={`--a:${at(g.from).toFixed(4)};--b:${at(g.to).toFixed(4)};--m:${((at(g.from) + at(g.to)) / 2).toFixed(4)};--lane:${g.lane}`}>
+            <div class="grp__text">
+              <h3 class="grp__name">{g.name}</h3>
+              <p class="grp__height">{g.height}</p>
+              <p class="grp__price">{g.price}&nbsp;<span>грн</span></p>
+            </div>
+            <span class="grp__bar" data-reveal style={`--reveal-delay:${i * 120}ms`}></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <ul class="prices__more">
+      <li><h3 class="prices__more-name">Дорослі костюми</h3><p class="prices__more-price">650–4000&nbsp;<span>грн</span></p></li>
+      <li><h3 class="prices__more-name">Аксесуари</h3><p class="prices__more-price">50–500&nbsp;<span>грн</span></p></li>
+    </ul>
+
+    <div class="prices__foot">
+      <p class="prices__note">Ціна конкретного костюма — у його картці або в повідомленні.</p>
+      <a class="btn btn--primary" href={contacts.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Забронювати в Instagram</a>
+    </div>
+  </div>
+</Section>

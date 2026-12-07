@@ -1,0 +1,32 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+
+// Days-to-the-holiday timeline (C-B004, C-B005, C-B006, geography in client.json).
+const steps = [
+  { when: "Заздалегідь", title: "Напишіть або зателефонуйте", text: "В Instagram, Facebook або телефоном: назва костюма, зріст дитини і дата свята." },
+  { when: "Бронювання", title: "Забронюйте костюм", text: "Передоплата — 200 грн за дитячий костюм." },
+  { when: "Напередодні свята", title: "Заберіть костюм", text: "У пункті прокату на вул. Литвиненка, 3 або Новою поштою. Залиште заставу." },
+  { when: "День свята", title: "Поверніть до 19:00", text: "Застава повертається, коли костюм у належному стані й комплекті." },
+];
+---
+<Section id="how" class="section how">
+  <div class="container">
+    <h2>Як орендувати</h2>
+    <ol class="days">
+      {steps.map((s, i) => (
+        <li class:list={["days__step", { "days__step--main": i === steps.length - 1 }]}>
+          <span class="days__mark" aria-hidden="true">{i + 1}</span>
+          <p class="days__when">{s.when}</p>
+          <h3 class="days__title">{s.title}</h3>
+          <p class="days__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="how__cta">
+      <a class="btn btn--primary" href={contacts.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Забронювати в Instagram</a>
+      <a class="btn btn--secondary" href={contacts.phoneHref}><Icon name="phone" /> Зателефонувати</a>
+    </div>
+  </div>
+</Section>

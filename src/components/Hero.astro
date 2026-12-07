@@ -1,0 +1,45 @@
+---
+import Section from "./Section.astro";
+import Arch from "./Arch.astro";
+import Icon from "./Icon.astro";
+import { contacts, hint } from "../data/site";
+import king from "../assets/photos/king.webp";
+import angel from "../assets/photos/angel.webp";
+import wizard from "../assets/photos/wizard.webp";
+import blueking from "../assets/photos/blueking.webp";
+import legionary from "../assets/photos/legionary.webp";
+
+// «Вихід на уклін»: real costumes of the client, each with its role.
+const cast = [
+  { src: king, role: "Король", alt: "Хлопчик у костюмі короля: корона й червона мантія" },
+  { src: angel, role: "Янгол", alt: "Дівчина в білому костюмі янгола з німбом" },
+  { src: wizard, role: "Чарівник", alt: "Хлопчик у костюмі чарівника: чорний капелюх і мантія" },
+  { src: blueking, role: "Принц", alt: "Хлопчик у синьому королівському костюмі з беретом" },
+  { src: legionary, role: "Легіонер", alt: "Хлопчик у костюмі римського легіонера зі шоломом" },
+];
+---
+<Section id="hero" class="hero">
+  <div class="container hero__grid">
+    <h1 class="hero__title">Прокат карнавальних костюмів у Львові</h1>
+    <p class="hero__lead">Для дитячих ранків, свят та фотосесій. Відправляємо Новою поштою по&nbsp;Україні.</p>
+    <div class="hero__actions" data-rec="R-U01,GA-R01,MA-R007,S-R010">
+      <a class="btn btn--primary" href={contacts.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Забронювати в Instagram</a>
+      <a class="btn btn--secondary" href={contacts.phoneHref}><Icon name="phone" /> Зателефонувати</a>
+      <p class="hero__hint">{hint}</p>
+    </div>
+    <p class="hero__price"><span class="hero__price-from">від</span> 350&nbsp;грн <span class="hero__price-unit">за добу</span></p>
+  </div>
+
+  <div class="cast">
+    <ul class="cast__row container" aria-label="Дійові особи: костюми з прокату">
+      {cast.map((c, i) => (
+        <li class="cast__item" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <figure class="cast__figure">
+            <Arch src={c.src} alt={c.alt} widths={[220, 320, 440]} sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, 64vw" eager high={i === 0} />
+            <figcaption class="cast__role">{c.role}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

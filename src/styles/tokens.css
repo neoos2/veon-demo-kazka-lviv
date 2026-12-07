@@ -1,0 +1,73 @@
+/* Hallmark · shape: programme of a children's play (custom) · genre: playful · theme: custom · surface: absolute · job: book · idea: "головна як програмка дитячої вистави: дійові особи в арках, ціни на ростомірі, день свята як точка відліку" · vibe: "святкова, рукописна, ясна, тепла, пастель логотипа"
+ * paper: #F6F6FB · accent: #FF8FEA · display: Shantell Sans · body: PT Sans · hero: широкий H1 з ціною, під ним ряд арок-дзеркал із ролями · nav: logo, anchors, phone, book button, IG/FB; mobile phone + menu + bottom channel dock · footer: light, logo, anchors, catalog sections, channels, address · imagery: client photos · signature: арки-дзеркала з ролями і ростомір цін за зростом
+ * axes: light/handwritten/chromatic-pink · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (catalog tiles without photos for Карнавал/Національні), carried by large handwritten type on tinted surfaces instead of stock photos */
+/* Hallmark · waive 7b · --color-surface/--color-on-brand #FFFFFF · concept.md (approved) sets pure white for «сцени», arch frames and text on the blue band (7.2:1); paper itself is tinted #F6F6FB */
+/* Hallmark · waive 71 · .term summary h3 · accordion rows of «Умови» are an evenly spaced list of toggles (64px rows with hairlines), not section heads; extra space above would break the rows */
+/* Hallmark · waive 44c · hero visual centre vs text block · concept.md (approved) puts the row of arches under the full-width H1, not beside it: «вихід на уклін» is the signature, read as a stage row below the title */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). Blue band of #prices is a declared brand surface, not the accent. */
+
+@font-face { font-family: "Shantell Sans"; src: url("../assets/fonts/shantell-sans-500-700-cyrillic.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Shantell Sans"; src: url("../assets/fonts/shantell-sans-500-700-latin.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "PT Sans"; src: url("../assets/fonts/pt-sans-400-cyrillic.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "PT Sans"; src: url("../assets/fonts/pt-sans-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "PT Sans"; src: url("../assets/fonts/pt-sans-700-cyrillic.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "PT Sans"; src: url("../assets/fonts/pt-sans-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Metric fallbacks: keep line boxes close while the woff2 files load (CLS). */
+@font-face { font-family: "PT Sans Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 95%; ascent-override: 106%; descent-override: 28%; line-gap-override: 0%; }
+@font-face { font-family: "Shantell Sans Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 112%; ascent-override: 92%; descent-override: 26%; line-gap-override: 0%; }
+
+:root {
+  /* colour roles (concept.md, «Дизайн-система для FULL») */
+  --color-bg: #F6F6FB;
+  --color-surface: #FFFFFF;
+  --color-text: #1C2147;
+  --color-text-2: #4E5373;
+  --color-brand: #394FB2;
+  --color-brand-hover: #2B3C94;
+  --color-accent: #FF8FEA;
+  --color-accent-hover: #F46AD9;
+  --color-accent-ink: var(--color-text);
+  --color-tint: #FFE6F9;
+  --color-sage: #86B6B1;
+  --color-cream: #EFEAC1;
+  --color-line: #C9CDE3;
+  --color-on-brand: #FFFFFF;
+  --color-focus: var(--color-brand);
+  --shadow-menu: 0 8px 24px color-mix(in srgb, var(--color-text) 12%, transparent);
+
+  /* type */
+  --font-display: "Shantell Sans", "Shantell Sans Fallback", system-ui, sans-serif;
+  --font-body: "PT Sans", "PT Sans Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-17: 1.0625rem;
+  --fs-20: 1.25rem;
+  --fs-25: 1.5625rem;
+  --fs-31: 1.9375rem;
+  --fs-39: 2.4375rem;
+  --fs-display: clamp(2.125rem, 5.2vw, 4.5rem);
+  --fs-occasion: clamp(1.75rem, 3.6vw, 3.5rem);
+
+  /* space (4/8 rhythm) */
+  --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px; --s-128: 128px;
+  --space: 20px;
+  --container: 1320px;
+  --gutter: 24px;
+  --section-y: var(--s-64);
+  --header-h: 60px;
+
+  /* shape */
+  --radius: 12px;
+  --radius-tile: 20px;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px 20px 20px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-grow: cubic-bezier(.3, .8, .3, 1);
+  --dur: 600ms;
+}
+@media (min-width: 481px) { :root { --space: 32px; } }
+@media (min-width: 768px) { :root { --section-y: 96px; --header-h: 72px; } }
+@media (min-width: 1025px) { :root { --space: 48px; --section-y: 112px; } }

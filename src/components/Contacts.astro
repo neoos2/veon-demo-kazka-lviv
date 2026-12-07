@@ -1,0 +1,23 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<Section id="contacts" class="section contacts">
+  <div class="container contacts__grid">
+    <div class="contacts__place">
+      <h2>Контакти</h2>
+      <p class="contacts__address">{contacts.address}</p>
+      <p class="contacts__visit">Час візиту узгодимо телефоном.</p>
+      <a class="contacts__map" href={contacts.map} target="_blank" rel="noopener" data-rec="R-U07"><Icon name="pin" /> Відкрити на карті</a>
+    </div>
+    <div class="contacts__channels">
+      <ul class="channels">
+        <li><a href={contacts.phoneHref}><Icon name="phone" size={26} /><span><span class="channels__label">Телефон</span>{contacts.phoneLabel}</span></a></li>
+        <li><a href={contacts.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={26} /><span><span class="channels__label">Instagram</span>kazkalviv_v</span></a></li>
+        <li><a href={contacts.facebook} target="_blank" rel="noopener"><Icon name="facebook" size={26} /><span><span class="channels__label">Facebook</span>prokatditylviv</span></a></li>
+      </ul>
+      <a class="btn btn--primary" href={contacts.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Забронювати в Instagram</a>
+    </div>
+  </div>
+</Section>

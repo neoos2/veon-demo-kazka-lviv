@@ -1,0 +1,43 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<Section id="terms" class="section terms">
+  <div class="container terms__grid">
+    <div class="terms__intro">
+      <h2>Умови прокату</h2>
+      <p>Усе про терміни, заставу й передоплату — до того, як ви забронюєте костюм. Залишилось питання — <a href={contacts.phoneHref}>{contacts.phoneLabel}</a>.</p>
+    </div>
+    <div class="terms__list">
+      <details class="term" open>
+        <summary><h3>Мінімальний термін</h3><Icon name="plus" class="term__icon" /></summary>
+        <div class="term__body"><p><strong>1 доба.</strong> Менше доби оплачується як доба. Костюм забирають напередодні свята, а повертають у день свята до&nbsp;<strong>19:00</strong>.</p></div>
+      </details>
+      <details class="term">
+        <summary><h3>Застава</h3><Icon name="plus" class="term__icon" /></summary>
+        <div class="term__body">
+          <p>Костюми — <strong>500–8000 грн</strong>.</p>
+          <p>Головні убори, перуки, маски, сукні-пачки, брендові костюми — <strong>350–6500 грн</strong>.</p>
+          <p>Застава повертається, коли костюм повернуто в належному стані й комплекті.</p>
+        </div>
+      </details>
+      <details class="term">
+        <summary><h3>Передоплата</h3><Icon name="plus" class="term__icon" /></summary>
+        <div class="term__body">
+          <p>Бронювання — з передоплатою <strong>200 грн</strong> за дитячий костюм.</p>
+          <p>Для суконь і дорослих костюмів передоплата зараховується у вартість прокату.</p>
+          <p>Передоплата не повертається, якщо ви відмовились з власних причин або не повернули костюм вчасно.</p>
+        </div>
+      </details>
+      <details class="term">
+        <summary><h3>Прання і догляд</h3><Icon name="plus" class="term__icon" /></summary>
+        <div class="term__body"><p>Прання та прасування робимо ми. Прати, чистити, ремонтувати чи перешивати костюм не можна.</p></div>
+      </details>
+      <details class="term">
+        <summary><h3>Доставка Новою поштою</h3><Icon name="plus" class="term__icon" /></summary>
+        <div class="term__body"><p>Відправляємо костюми по Україні Новою поштою. Оплата — за добу від відправлення до повернення.</p></div>
+      </details>
+    </div>
+  </div>
+</Section>

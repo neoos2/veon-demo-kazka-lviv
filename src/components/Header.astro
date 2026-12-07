@@ -1,0 +1,49 @@
+---
+import logo from "../assets/logo.svg";
+import Icon from "./Icon.astro";
+import { contacts, nav } from "../data/site";
+const { onHome = true } = Astro.props;
+const base = onHome ? "" : import.meta.env.BASE_URL;
+const href = (h: string) => (h.startsWith("#") ? base + h : h);
+---
+<header class="site-header" data-header>
+  <div class="container site-header__row">
+    <a class="site-header__logo" href={href("#top")} aria-label="Казка — на початок сторінки">
+      <img src={logo.src} width="132" height="45" alt="Казка" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((item) => <li><a href={href(item.href)}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={contacts.phoneHref}>
+        <Icon name="phone" size={20} />
+        <span class="site-header__phone-text">{contacts.phoneLabel}</span>
+        <span class="visually-hidden site-header__phone-sr">Зателефонувати</span>
+      </a>
+      <a class="icon-link site-header__social" href={contacts.instagram} target="_blank" rel="noopener" aria-label="Instagram «Казка»"><Icon name="instagram" /></a>
+      <a class="icon-link site-header__social" href={contacts.facebook} target="_blank" rel="noopener" aria-label="Facebook «Казка»"><Icon name="facebook" /></a>
+      <a class="btn btn--primary btn--small site-header__book" href={contacts.instagram} target="_blank" rel="noopener">Забронювати</a>
+
+      <details class="menu" data-menu>
+        <summary class="menu__toggle" aria-label="Меню">
+          <Icon name="menu" class="menu__open" />
+          <Icon name="close" class="menu__close" />
+        </summary>
+        <div class="menu__panel">
+          <ul class="menu__list">
+            {nav.map((item) => <li><a href={href(item.href)}>{item.label}</a></li>)}
+          </ul>
+          <ul class="menu__channels">
+            <li><a href={contacts.phoneHref}><Icon name="phone" /> {contacts.phoneLabel}</a></li>
+            <li><a href={contacts.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Instagram</a></li>
+            <li><a href={contacts.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

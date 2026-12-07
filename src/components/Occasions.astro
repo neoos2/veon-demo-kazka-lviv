@@ -1,0 +1,40 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Arch from "./Arch.astro";
+import { SOON } from "../data/site";
+import elf from "../assets/photos/elf.webp";
+import communion from "../assets/photos/communion.webp";
+import snowwhite from "../assets/photos/snowwhite.webp";
+import squirrel from "../assets/photos/squirrel.webp";
+
+// «Афіша вистав»: an occasion leads to a catalog section (future pages → FutureLink).
+const rows = [
+  { title: "Новорічний ранок", path: ["Карнавал", "Зима"], dot: "pink", photo: elf, alt: "Хлопчик у костюмі ельфа: червоні штани й зелений каптан" },
+  { title: "Вертеп", path: ["Національні", "Вертеп"], dot: "sage" },
+  { title: "Причастя", path: ["Сукні", "Причастя"], dot: "cream", photo: communion, alt: "Дівчинка в білій сукні до Причастя" },
+  { title: "Український образ", path: ["Національні", "Українські"], dot: "pink" },
+  { title: "Казкові герої", path: ["Карнавал", "Казка"], dot: "sage", photo: snowwhite, alt: "Дівчинка в костюмі Білосніжки" },
+  { title: "Звірята", path: ["Карнавал", "Звірята"], dot: "cream", photo: squirrel, alt: "Дівчинка в костюмі білочки з пухнастою спідницею" },
+];
+---
+<Section id="occasions" class="section occasions">
+  <div class="container">
+    <h2>Для якого свята?</h2>
+    <ul class="bill">
+      {rows.map((r) => (
+        <li class:list={["bill__row", `bill__row--${r.dot}`]}>
+          <FutureLink note={SOON} class="bill__link">
+            <span class="bill__title">{r.title}</span>
+            <span class="bill__path">{r.path[0]}<span class="bill__sep" aria-hidden="true"> / </span><span class="visually-hidden">, </span>{r.path[1]}</span>
+            {r.photo && (
+              <span class="bill__preview">
+                <Arch src={r.photo} alt={r.alt ?? ""} widths={[120, 240]} sizes="(min-width: 1024px) 168px, 72px" />
+              </span>
+            )}
+          </FutureLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

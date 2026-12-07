@@ -1,0 +1,39 @@
+---
+import logo from "../assets/logo.svg";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { SOON, contacts, nav, catalogSections } from "../data/site";
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" class="site-footer__logo" aria-label="Казка — на початок сторінки"><img src={logo.src} width="180" height="62" alt="Казка" /></a>
+      <p>Прокат карнавальних костюмів у Львові.</p>
+    </div>
+    <nav aria-label="Розділи сторінки (підвал)">
+      <h2 class="site-footer__head">Сторінка</h2>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <h2 class="site-footer__head">Каталог</h2>
+      <ul>{catalogSections.map((c) => <li><FutureLink note={SOON}>{c.name}</FutureLink></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="site-footer__head">Зв'язок</h2>
+      <ul>
+        <li><a href={contacts.phoneHref}>{contacts.phoneLabel}</a></li>
+        <li><a href={contacts.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={contacts.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={contacts.map} target="_blank" rel="noopener">{contacts.address}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__base"><p>© {year} Казка</p></div>
+</footer>
+
+<nav class="dock" data-dock data-rec="R-U01,MA-R007,S-R010" aria-label="Зв'язатися з «Казкою»">
+  <a href={contacts.instagram} target="_blank" rel="noopener" class="dock__main"><Icon name="instagram" /> Instagram</a>
+  <a href={contacts.phoneHref}><Icon name="phone" /> Зателефонувати</a>
+  <a href={contacts.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a>
+</nav>

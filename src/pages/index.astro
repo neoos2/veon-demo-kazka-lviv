@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Occasions from "../components/Occasions.astro";
+import Catalog from "../components/Catalog.astro";
+import Prices from "../components/Prices.astro";
+import How from "../components/How.astro";
+import Terms from "../components/Terms.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { contacts } from "../data/site";
+
+const title = "Прокат карнавальних костюмів у Львові — Казка";
+const description = "Дитячі, підліткові й дорослі костюми, святкові сукні та аксесуари напрокат у Львові — від 350 грн за добу. Бронювання в Instagram, Facebook або телефоном.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Казка",
+  description: "Прокат карнавальних костюмів у Львові",
+  telephone: "+380969960499",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Литвиненка, 3", addressLocality: "Львів", addressCountry: "UA" },
+  sameAs: [contacts.instagram, contacts.facebook],
+};
+---
+<Base lang="uk" title={title} description={description} rec="SE-R04,GA-R02,S-R011">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Occasions />
+  <Catalog />
+  <Prices />
+  <How />
+  <Terms />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>
